@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>رابط حضور</title>
+</head>
+<body>
+  <h2>تسجيل الحضور</h2>
+  <form id="attendanceForm">
+    <label>الاسم: <input type="text" name="name" required></label><br><br>
+    <label>البريد: <input type="email" name="email" required></label><br><br>
+    <input type="hidden" id="location" name="location">
+    <button type="submit">إرسال</button>
+  </form>
+
+  <script>
+    // الحصول على الموقع
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        document.getElementById("location").value =
+          position.coords.latitude + "," + position.coords.longitude;
+      });
+    } else {
+      alert("المتصفح لا يدعم تحديد الموقع");
+    }
+
+    // إرسال البيانات (مثلاً إلى Google Sheets عبر Google Apps Script)
+    document.getElementById("attendanceForm").onsubmit = function(e) {
+      e.preventDefault();
+      alert("تم تسجيل حضورك مع الموقع!");
+      // هنا تقدر تضيف كود لإرسال البيانات إلى سيرفر أو Google Sheets
+    }
+  </script>
+</body>
+</html>
